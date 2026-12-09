@@ -1,0 +1,17 @@
+app:
+
+
+
+spring:
+  application:
+    name: sfedu_museum
+  liquibase:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  datasource:
+    url: jdbc:postgresql://localhost:5435/sfedu_museum
+    username: postgres
+    password: postgres
