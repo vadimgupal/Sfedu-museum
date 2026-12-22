@@ -19,6 +19,16 @@ function AuthForm({ onAuthenticated }: Props) {
     async function handleLogin() {
         setError('')
 
+        if (login.trim() === '') {
+            setError('Login cannot be empty.')
+            return
+        }
+
+        if (password === '') {
+            setError('Password cannot be empty.')
+            return
+        }
+
         const response = await loginUser(login, password)
 
         if (!response.ok) {

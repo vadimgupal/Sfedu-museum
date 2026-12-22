@@ -3,9 +3,10 @@ import type { CurrentUser } from '../types/CurrentUser'
 type Props = {
     user: CurrentUser
     onChangePassword: () => void
+    onLogout: () => void
 }
 
-function MuseumPage({user, onChangePassword}: Props) {
+function MuseumPage({user, onChangePassword, onLogout}: Props) {
     return (
         <div className="museum-page">
 
@@ -24,6 +25,10 @@ function MuseumPage({user, onChangePassword}: Props) {
                             Administration
                         </button>
                     )}
+
+                    <button onClick={onLogout}>
+                        Log out
+                    </button>
                 </div>
             </header>
 

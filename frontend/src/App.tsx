@@ -1,11 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import AuthPage from './pages/AuthPage'
 import RegisterPage from './pages/RegisterPage'
 import MuseumPage from './pages/MuseumPage'
 import ChangePasswordPage from './pages/ChangePasswordPage'
 
-import type { CurrentUser } from './types/CurrentUser'
+import type {CurrentUser} from './types/CurrentUser'
+
+import { getCurrentUser, logoutUser } from './api/auth'
+
 
 type Page =
     | 'login'
@@ -16,6 +19,31 @@ type Page =
 function App() {
     const [page, setPage] = useState<Page>('login')
     const [user, setUser] = useState<CurrentUser | null>(null)
+    const [loading, setLoading] = useState(true)
+
+    useEffect(() => {
+        async function restoreSession() {
+            try {
+                const currentUser = await getCurrentUser()
+
+                if (currentUser !== null) {
+                    setUser(currentUser)
+                    setPage('museum')
+                }
+            } catch {
+                setUser(null)
+                setPage('login')
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        restoreSession()
+    }, [])
+
+    if (loading) {
+        return <div>Loading...</div>
+    }
 
     if (page === 'login') {
         return (
@@ -59,6 +87,12 @@ function App() {
             onChangePassword={() =>
                 setPage('change-password')
             }
+            onLogout={async () => {
+                await logoutUser()
+
+                setUser(null)
+                setPage('login')
+            }}
         />
     )
 }
