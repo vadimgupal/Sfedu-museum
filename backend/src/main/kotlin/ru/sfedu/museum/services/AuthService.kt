@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service
 import ru.sfedu.museum.db.entities.User
 import ru.sfedu.museum.db.jpaRepositories.UserRepository
 import ru.sfedu.museum.exeptions.InvalidLoginException
+import ru.sfedu.museum.exeptions.InvalidPasswordException
 import ru.sfedu.museum.exeptions.LoginAlreadyExistsException
 import ru.sfedu.museum.exeptions.UserNotFoundException
 import ru.sfedu.museum.exeptions.WrongOldPasswordException
