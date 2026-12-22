@@ -33,15 +33,19 @@ export async function loginUser(login: string, password: string) {
 }
 
 export async function getCurrentUser(): Promise<CurrentUser | null> {
-    const response = await fetch('/api/auth/me', {
-        credentials: 'include'
-    })
+    try {
+        const response = await fetch('/api/auth/me', {
+            credentials: 'include'
+        })
 
-    if (!response.ok) {
+        if (!response.ok) {
+            return null
+        }
+
+        return await response.json()
+    } catch {
         return null
     }
-
-    return response.json()
 }
 
 export async function updatePassword(oldPassword: string, newPassword: string) {
@@ -56,6 +60,13 @@ export async function updatePassword(oldPassword: string, newPassword: string) {
             'Content-Type': 'application/x-www-form-urlencoded'
         },
         body,
+        credentials: 'include'
+    })
+}
+
+export async function logoutUser() {
+    return fetch('/logout', {
+        method: 'POST',
         credentials: 'include'
     })
 }
